@@ -5,19 +5,30 @@
 <h1>Book an Appointment</h1>
 
 {% if error %}
-    <p style="color: red;">{{ error }}</p>
+    <p role="alert" style="color: red; border: 1px solid black; padding: 10px;">
+        <strong>{{ error }}</strong>
+    </p>
 {% endif %}
 
 <form method="post" action="{{ url_for('book') }}">
     <label for="client_name">Your Name:</label>
-    <input type="text" id="client_name" name="client_name" required>
+    <input
+        type="text"
+        id="client_name"
+        name="client_name"
+        value="{{ request.form.get('client_name', '') }}"
+        required
+    >
 
     <br><br>
 
     <label for="service">Choose a Service:</label>
     <select id="service" name="service" required>
         {% for service in services %}
-        <option value="{{ service.id }}">
+        <option
+            value="{{ service.id }}"
+            {% if request.form.get('service', '')|string == service.id|string %}selected{% endif %}
+        >
             {{ service.name }} - ${{ "%.2f"|format(service.price_cents / 100) }}
         </option>
         {% endfor %}
@@ -26,13 +37,26 @@
     <br><br>
 
     <label for="date">Choose Date:</label>
-    <input type="date" id="date" name="date" required>
+    <input
+        type="date"
+        id="date"
+        name="date"
+        value="{{ request.form.get('date', '') }}"
+        required
+    >
 
     <br><br>
 
     <label for="time">Choose Time:</label>
-    <input type="time" id="time" name="time"
-           min="09:00" max="17:30" required>
+    <input
+        type="time"
+        id="time"
+        name="time"
+        min="09:00"
+        max="17:30"
+        value="{{ request.form.get('time', '') }}"
+        required
+    >
 
     <br><br>
 
