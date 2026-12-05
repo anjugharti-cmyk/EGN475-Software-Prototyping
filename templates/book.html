@@ -4,9 +4,18 @@
 {% block content %}
 <h1>Book an Appointment</h1>
 
-<form>
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="post" action="{{ url_for('book') }}">
+    <label for="client_name">Your Name:</label>
+    <input type="text" id="client_name" name="client_name" required>
+
+    <br><br>
+
     <label for="service">Choose a Service:</label>
-    <select id="service" name="service">
+    <select id="service" name="service" required>
         {% for service in services %}
         <option value="{{ service.id }}">
             {{ service.name }} - ${{ "%.2f"|format(service.price_cents / 100) }}
@@ -17,19 +26,13 @@
     <br><br>
 
     <label for="date">Choose Date:</label>
-    <input type="date" id="date" name="date">
+    <input type="date" id="date" name="date" required>
 
     <br><br>
 
     <label for="time">Choose Time:</label>
-    <select id="time" name="time">
-        <option>9:00 AM</option>
-        <option>10:00 AM</option>
-        <option>11:00 AM</option>
-        <option>1:00 PM</option>
-        <option>2:00 PM</option>
-        <option>3:00 PM</option>
-    </select>
+    <input type="time" id="time" name="time"
+           min="09:00" max="17:30" required>
 
     <br><br>
 

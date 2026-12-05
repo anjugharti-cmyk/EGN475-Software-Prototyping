@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +19,12 @@
         </nav>
         <hr>
     </header>
+
     <main>
+        {% for message in get_flashed_messages() %}
+            <article>{{ message }}</article>
+        {% endfor %}
+
         {% block content %}{% endblock %}
     </main>
 </body>

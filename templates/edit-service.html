@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Edit Service</h1>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+    <label for="name">Service Name</label>
+    <input
+        id="name"
+        name="name"
+        value="{{ form_data.name if form_data else service.name }}"
+    
+    >
+
+    <label for="category">Category</label>
+    <input
+        id="category"
+        name="category"
+        value="{{ form_data.category if form_data else service.category }}"
+        required
+    >
+
+    <label for="duration">Duration (minutes)</label>
+    <input
+        id="duration"
+        name="duration"
+        type="number"
+        
+        value="{{ form_data.duration if form_data else service.duration_minutes }}"
+        required
+    >
+
+    <label for="price">Price ($)</label>
+    <input
+        id="price"
+        name="price"
+        type="number"
+        
+        step="0.01"
+        value="{{ form_data.price if form_data else '%.2f'|format(service.price_cents / 100) }}"
+        required
+    >
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" required>{{ form_data.description if form_data else service.description }}</textarea>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+<a href="{{ url_for('services') }}">Cancel</a>
+{% endblock %}
