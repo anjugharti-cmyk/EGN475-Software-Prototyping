@@ -223,10 +223,12 @@ def edit_service(service_id):
                 error = "Enter a valid duration and price."
 
         if error:
-            return render_template(
-                "edit-service.html",
-                service=service,
-                error=error,
+    return render_template(
+        "book.html",
+        services=services,
+        error=error,
+        form_data=request.form
+    )
                 form_data=request.form
             )
 
