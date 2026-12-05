@@ -116,18 +116,26 @@ def book():
                 error=error
             )
 
+      
         database.execute(
             """
             INSERT INTO appointments
-                (service_id, client_name, appointment_date, appointment_time)
+                (service_id, client_name, date, time, status)
+            VALUES (?, ?, ?, ?, ?)
             """,
-            (service_id, client_name, appointment_date,
-             appointment_time, "Booked")
+            (
+                service_id,
+                client_name,
+                appointment_date,
+                appointment_time,
+                "Booked"
+            )
         )
         database.commit()
 
         flash("Appointment booked successfully!")
         return redirect(url_for("appointments"))
+
 
     return render_template("book.html", services=services)
 

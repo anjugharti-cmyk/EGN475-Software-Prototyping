@@ -21,9 +21,19 @@
     </header>
 
     <main>
-        {% for message in get_flashed_messages() %}
-            <article>{{ message }}</article>
-        {% endfor %}
+       
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <section aria-label="Notifications">
+            {% for message in messages %}
+                <p role="status" style="padding: 12px; border: 1px solid black; background-color: #f0f0f0;">
+                    <strong>{{ message }}</strong>
+                </p>
+            {% endfor %}
+        </section>
+    {% endif %}
+{% endwith %}
+
 
         {% block content %}{% endblock %}
     </main>
