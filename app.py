@@ -1,8 +1,20 @@
+
 import os
+import functools
 import db
-from flask import Flask, render_template, abort, request, redirect, url_for, flash
+
+from flask import (
+    Flask, render_template, abort, request,
+    redirect, url_for, flash, g, session
+)
+from werkzeug.security import generate_password_hash, check_password_hash
+
 app = Flask(__name__)
-app.secret_key = "bella-vista-development-key"
+
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev")
+app.config["DATABASE"] = os.path.join(app.instance_path, "salon.sqlite")
+os.makedirs(app.instance_path, exist_ok=True)
+db.init_app(app)
 
 app.config["DATABASE"] = os.path.join(app.instance_path, "salon.sqlite")
 os.makedirs(app.instance_path, exist_ok=True)
@@ -222,13 +234,13 @@ def edit_service(service_id):
             except ValueError:
                 error = "Enter a valid duration and price."
 
+        
+               
         if error:
-    return render_template(
-        "book.html",
-        services=services,
-        error=error,
-        form_data=request.form
-    )
+            return render_template(
+                "edit-service.html",
+                service=service,
+                error=error,
                 form_data=request.form
             )
 
