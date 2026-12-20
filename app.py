@@ -230,6 +230,23 @@ def book():
         if service is None:
             error = "Please choose a valid service."
 
+        if error is None:
+            existing_appointment = database.execute(
+                """
+                SELECT id
+                FROM appointments
+                WHERE service_id = ?
+                  AND date = ?
+                  AND time = ?
+                  AND LOWER(status) NOT IN ('canceled', 'cancelled')
+                LIMIT 1
+                """,
+                (service_id, appointment_date, appointment_time)
+            ).fetchone()
+
+            if existing_appointment:
+                error = "This appointment time is already booked. Please choose another time."
+
         if error:
             return render_template(
                 "book.html",
@@ -237,33 +254,27 @@ def book():
                 error=error
             )
 
-      
         database.execute(
             """
             INSERT INTO appointments
-    (user_id, service_id, client_name, date, time, status)
-VALUES (?, ?, ?, ?, ?, ?)
+            (user_id, service_id, client_name, date, time, status)
+            VALUES (?, ?, ?, ?, ?, ?)
             """,
             (
-    g.user["id"],
-    service_id,
-    client_name,
-    appointment_date,
-    appointment_time,
-    "Booked"
-)
+                g.user["id"],
+                service_id,
+                client_name,
+                appointment_date,
+                appointment_time,
+                "Booked"
+            )
         )
         database.commit()
 
         flash("Appointment booked successfully!")
         return redirect(url_for("appointments"))
 
-
     return render_template("book.html", services=services)
-
-
-
-@app.route("/admin/services/new", methods=("GET", "POST"))
 @staff_required
 def new_service():
     if request.method == "POST":

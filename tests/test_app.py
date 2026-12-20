@@ -136,7 +136,7 @@ def test_booking_rejects_invalid_time(client):
         data={
             "client_name": "Test Client",
             "service": "1",
-            "date": "2027-01-01",
+            "date": "2026-12-30",
             "time": "08:00"
         }
     )
@@ -168,7 +168,7 @@ def test_booking_rejects_missing_client_name(client):
         data={
             "client_name": "",
             "service": "1",
-           "date": "2027-01-01",
+            "date": "2026-12-30",
             "time": "10:00"
         }
     )
@@ -207,3 +207,51 @@ def test_booking_rejects_invalid_service(client):
 
     assert response.status_code == 200
     assert b"Please choose a valid service." in response.data
+def test_booking_rejects_duplicate_appointment(client):
+    """Check that two clients cannot book the same service and time."""
+
+    # First client registers and logs in.
+    client.post(
+        "/register",
+        data={"username": "firstbookingclient", "password": "Password123"}
+    )
+    client.post(
+        "/login",
+        data={"username": "firstbookingclient", "password": "Password123"}
+    )
+
+    first_response = client.post(
+        "/book",
+        data={
+            "client_name": "First Client",
+            "service": "1",
+            "date": "2026-12-30",
+            "time": "10:00"
+        }
+    )
+
+    assert first_response.status_code == 302
+
+    # Second client registers and logs in.
+    client.get("/logout")
+    client.post(
+        "/register",
+        data={"username": "secondbookingclient", "password": "Password123"}
+    )
+    client.post(
+        "/login",
+        data={"username": "secondbookingclient", "password": "Password123"}
+    )
+
+    second_response = client.post(
+        "/book",
+        data={
+            "client_name": "Second Client",
+            "service": "1",
+            "date": "2026-12-30",
+            "time": "10:00"
+        }
+    )
+
+    assert second_response.status_code == 200
+    assert b"This appointment time is already booked" in second_response.data
