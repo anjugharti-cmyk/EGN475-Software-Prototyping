@@ -255,3 +255,11 @@ def test_booking_rejects_duplicate_appointment(client):
 
     assert second_response.status_code == 200
     assert b"This appointment time is already booked" in second_response.data
+
+
+def test_add_service_requires_staff_login(client):
+    """Check that logged-out visitors cannot access Add Service."""
+    response = client.get("/admin/services/new")
+
+    assert response.status_code == 302
+    assert "/login" in response.headers["Location"]

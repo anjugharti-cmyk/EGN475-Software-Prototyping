@@ -275,6 +275,7 @@ def book():
         return redirect(url_for("appointments"))
 
     return render_template("book.html", services=services)
+@app.route("/admin/services/new", methods=("GET", "POST"))
 @staff_required
 def new_service():
     if request.method == "POST":
