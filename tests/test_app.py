@@ -136,7 +136,7 @@ def test_booking_rejects_invalid_time(client):
         data={
             "client_name": "Test Client",
             "service": "1",
-            "date": "2026-12-19",
+            "date": "2027-01-01",
             "time": "08:00"
         }
     )
@@ -168,7 +168,7 @@ def test_booking_rejects_missing_client_name(client):
         data={
             "client_name": "",
             "service": "1",
-            "date": "2026-12-19",
+           "date": "2027-01-01",
             "time": "10:00"
         }
     )

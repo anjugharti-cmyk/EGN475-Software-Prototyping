@@ -9,14 +9,30 @@
 <body>
     <header>
         <h1>Bella Vista Salon</h1>
-        <nav>
-            <a href="{{ url_for('index') }}">Home</a> |
-            <a href="{{ url_for('services') }}">Services</a> |
-            <a href="{{ url_for('book') }}">Book</a> |
-            <a href="{{ url_for('calendar') }}">Staff Calendar</a> |
-            <a href="{{ url_for('appointments') }}">Appointments</a> |
-            <a href="{{ url_for('new_service') }}">Add Service</a>
-        </nav>
+       
+<nav>
+    <a href="{{ url_for('index') }}">Home</a> |
+    <a href="{{ url_for('services') }}">Services</a>
+
+    {% if g.user %}
+        {% if g.user['role'] == 'client' %}
+            | <a href="{{ url_for('book') }}">Book</a>
+            | <a href="{{ url_for('appointments') }}">My Appointments</a>
+        {% endif %}
+
+        {% if g.user['role'] == 'staff' %}
+            | <a href="{{ url_for('calendar') }}">Staff Calendar</a>
+            | <a href="{{ url_for('appointments') }}">All Appointments</a>
+            | <a href="{{ url_for('new_service') }}">Add Service</a>
+        {% endif %}
+
+        | <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+        | <a href="{{ url_for('login') }}">Login</a>
+        | <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+</nav>
+
         <hr>
     </header>
 

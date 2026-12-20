@@ -3,7 +3,10 @@
 <h1>Add a New Service</h1>
 
 {% if error %}
-<p>{{ error }}</p>
+<div class="error-message" role="alert">
+    <strong>Please correct the following error:</strong>
+    <p>{{ error }}</p>
+</div>
 {% endif %}
 
 <form method="post">
